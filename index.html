@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACME Inventory - Selección de Rol</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Selección de Rol</h2>
+            <div class="form-group">
+                <label for="rol">Seleccione su rol:</label>
+                <select id="rol" class="form-control">
+                    <option value="">Seleccionar</option>
+                    <option value="admin">Administrador</option>
+                    <option value="operario">Operario</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="seleccionarRol(document.getElementById('rol').value)">Continuar</button>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

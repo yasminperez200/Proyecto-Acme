@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACME Inventory - Gestión de Catálogos</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="../img/logo.png" alt="ACME" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="logo-placeholder" style="display:none; width:40px; height:40px; background:#666; border-radius:4px; align-items:center; justify-content:center; color:white; font-weight:bold;">A</div>
+            <span>ACME Inventory</span>
+        </div>
+        <nav class="nav">
+            <a href="../dashboard-admin.html" class="nav-btn">Inicio</a>
+            <a href="productos.html" class="nav-btn">Productos</a>
+            <a href="ordenes.html" class="nav-btn">Ordenes</a>
+            <a href="cotizaciones.html" class="nav-btn">Cotización</a>
+            <a href="reportes.html" class="nav-btn">Reportes</a>
+            <a href="clientes.html" class="nav-btn active">Catálogos</a>
+            <button class="nav-btn" onclick="window.location.href='../index.html'">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Gestión de Catálogos</h1>
+            <a href="../dashboard-admin.html" class="btn btn-secondary">← Volver al panel</a>
+        </div>
+
+        <div class="catalogs-grid">
+            <div class="catalog-section">
+                <h3>Categorías de Productos</h3>
+                <div class="form-group">
+                    <label>Nueva Categoría</label>
+                    <input type="text" class="form-control" placeholder="Nombre" id="cat-nombre">
+                </div>
+                <button class="btn btn-primary" id="btn-add-categoria">+ Agregar Categoría</button>
+                <div class="table-container small">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-categorias">
+                            <tr>
+                                <td>Electrónica</td>
+                                <td>
+                                    <button class="btn btn-small btn-edit" onclick="editarFila(this)">Editar</button>
+                                    <button class="btn btn-small btn-delete" onclick="eliminarFila(this)">Eliminar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Ropa</td>
+                                <td>
+                                    <button class="btn btn-small btn-edit" onclick="editarFila(this)">Editar</button>
+                                    <button class="btn btn-small btn-delete" onclick="eliminarFila(this)">Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="catalog-section">
+                <h3>Gestión de Clientes</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" id="cliente-nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido</label>
+                        <input type="text" class="form-control" id="cliente-apellido">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" class="form-control" id="cliente-direccion">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" id="cliente-email">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" class="form-control" id="cliente-telefono">
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="btn-add-cliente">+ Agregar Cliente</button>
+                <div class="table-container small">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-clientes">
+                            <tr>
+                                <td>Juan Pérez</td>
+                                <td>juan@example.com</td>
+                                <td>
+                                    <button class="btn btn-small btn-edit" onclick="editarFila(this)">Editar</button>
+                                    <button class="btn btn-small btn-delete" onclick="eliminarFila(this)">Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="catalog-section">
+                <h3>Gestión de Proveedores</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" id="prov-nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido</label>
+                        <input type="text" class="form-control" id="prov-apellido">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" class="form-control" id="prov-direccion">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" id="prov-email">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" class="form-control" id="prov-telefono">
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="btn-add-proveedor">+ Agregar Proveedor</button>
+                <div class="table-container small">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-proveedores">
+                            <tr>
+                                <td>Tech Solutions</td>
+                                <td>contact@tech.com</td>
+                                <td>
+                                    <button class="btn btn-small btn-edit" onclick="editarFila(this)">Editar</button>
+                                    <button class="btn btn-small btn-delete" onclick="eliminarFila(this)">Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ACME Inventory System</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

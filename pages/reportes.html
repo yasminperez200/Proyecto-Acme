@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACME Inventory - Generación de Reportes</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="../img/logo.png" alt="ACME" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="logo-placeholder" style="display:none; width:40px; height:40px; background:#666; border-radius:4px; align-items:center; justify-content:center; color:white; font-weight:bold;">A</div>
+            <span>ACME Inventory</span>
+        </div>
+        <nav class="nav">
+            <a href="../dashboard-admin.html" class="nav-btn">Inicio</a>
+            <a href="productos.html" class="nav-btn">Productos</a>
+            <a href="ordenes.html" class="nav-btn">Ordenes</a>
+            <a href="cotizaciones.html" class="nav-btn">Cotización</a>
+            <a href="reportes.html" class="nav-btn active">Reportes</a>
+            <a href="clientes.html" class="nav-btn">Catálogos</a>
+            <button class="nav-btn" onclick="window.location.href='../index.html'">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Generación de Reportes</h1>
+            <a href="../dashboard-admin.html" class="btn btn-secondary">← Volver al panel</a>
+        </div>
+
+        <div class="content-grid three-cols">
+            <div class="report-card">
+                <h3>Detalle de Inventario</h3>
+                <div class="form-group">
+                    <label>Seleccionar Producto:</label>
+                    <select id="rep-producto-select" class="form-control">
+                        <option value="">Cargando productos...</option>
+                    </select>
+                </div>
+                <button id="btn-rep-producto-detalle" class="btn btn-secondary">📦 Generar Reporte</button>
+            </div>
+
+            <div class="report-card">
+                <h3>Reporte de Órdenes</h3>
+                <div class="form-group">
+                    <label>Filtrar por Estado:</label>
+                    <select id="rep-ordenes-estado" class="form-control">
+                        <option value="todos">Todas las órdenes</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="Completado">Completado</option>
+                    </select>
+                </div>
+                <button id="btn-rep-ordenes" class="btn btn-secondary">📝 Ver Pedidos</button>
+            </div>
+
+            <div class="report-card">
+                <h3>Reporte de Cotizaciones</h3>
+                <div class="form-group">
+                    <label>Nombre del Cliente:</label>
+                    <input type="text" id="rep-cot-cliente" class="form-control" placeholder="Ej: Juan Pérez">
+                </div>
+                <button id="btn-rep-cotizaciones" class="btn btn-secondary">💰 Ver Cotizaciones</button>
+            </div>
+        </div>
+
+        <div id="seccion-resultados-reporte" class="table-section" style="display:none; margin-top: 30px;">
+            <h2 id="titulo-reporte">Resultados del Reporte</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead id="cabecera-reporte"></thead>
+                    <tbody id="cuerpo-reporte"></tbody>
+                </table>
+            </div>
+            <button class="btn btn-primary" onclick="window.print()" style="margin-top: 15px;">📥 Imprimir / Guardar PDF</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ACME Inventory System</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

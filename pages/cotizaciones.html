@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACME Inventory - Gestión de Cotizaciones</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="../img/logo.png" alt="ACME" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="logo-placeholder" style="display:none; width:40px; height:40px; background:#666; border-radius:4px; align-items:center; justify-content:center; color:white; font-weight:bold;">A</div>
+            <span>ACME Inventory</span>
+        </div>
+        <nav class="nav">
+            <a href="../dashboard-admin.html" class="nav-btn">Inicio</a>
+            <a href="productos.html" class="nav-btn">Productos</a>
+            <a href="ordenes.html" class="nav-btn">Ordenes</a>
+            <a href="cotizaciones.html" class="nav-btn active">Cotización</a>
+            <a href="reportes.html" class="nav-btn">Reportes</a>
+            <a href="clientes.html" class="nav-btn">Catálogos</a>
+            <button class="nav-btn" onclick="window.location.href='../index.html'">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Gestión de Cotizaciones</h1>
+            <a href="../dashboard-admin.html" class="btn btn-secondary">← Volver al panel</a>
+        </div>
+
+        <div class="content-grid three-cols">
+            <div class="form-section">
+                <h3>Crear Nueva Cotización</h3>
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <input type="text" id="cot-cliente" class="form-control" placeholder="Nombre del cliente">
+                </div>
+                <div class="form-group">
+                    <label>Fecha</label>
+                    <input type="date" id="cot-fecha" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Total ($)</label>
+                    <input type="number" id="cot-total" class="form-control" placeholder="0.00">
+                </div>
+                <button id="btn-generar-cotizacion" class="btn btn-primary">+ Generar Cotización</button>
+            </div>
+
+            <div class="form-section">
+                <h3>Buscar Cotización</h3>
+                <div class="form-group">
+                    <label>ID de Cotización</label>
+                    <input type="text" id="buscar-id" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <select id="buscar-cliente" class="form-control">
+                        <option value="">Seleccionar Cliente</option>
+                    </select>
+                </div>
+                <button id="btn-buscar-cotizacion" class="btn btn-secondary">🔍 Buscar</button>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <h3>Listado de Cotizaciones</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-cuerpo-cotizaciones">
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- MODAL RESULTADO COTIZACION -->
+        <div id="modal-cotizacion" class="modal">
+            <div class="modal-content">
+                <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+                <h3>Resultado de Cotización</h3>
+                <div id="resultado-cotizacion"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ACME Inventory System</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

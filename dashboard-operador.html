@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACME Inventory - Operador</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="img/logo.png" alt="ACME" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="logo-placeholder" style="display:none; width:40px; height:40px; background:#666; border-radius:4px; align-items:center; justify-content:center; color:white; font-weight:bold;">A</div>
+            <span>ACME Inventory</span>
+        </div>
+        <nav class="nav">
+            <a href="dashboard-operador.html" class="nav-btn active">Inicio</a>
+            <button class="nav-btn" onclick="window.location.href='index.html'">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1>Panel de Control (Operador)</h1>
+        
+        <div class="dashboard-grid four-cols">
+            <div class="summary-card">
+                <h3>Productos</h3>
+                <p class="big-number">150</p>
+            </div>
+            <div class="summary-card">
+                <h3>Proveedores</h3>
+                <p class="big-number">20</p>
+            </div>
+            <div class="summary-card">
+                <h3>Clientes</h3>
+                <p class="big-number">75</p>
+            </div>
+            <div class="summary-card">
+                <h3>Categorías</h3>
+                <p class="big-number">10</p>
+            </div>
+        </div>
+
+        <div class="low-stock-section">
+            <h3>Productos con Bajo Stock</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre Producto</th>
+                            <th>Cantidad</th>
+                            <th>Mínimo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PROD001</td>
+                            <td>Teclado Mecánico</td>
+                            <td>5</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>PROD005</td>
+                            <td>Mouse Inalámbrico</td>
+                            <td>8</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>PROD012</td>
+                            <td>Monitor 24"</td>
+                            <td>3</td>
+                            <td>5</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <a href="pages/ordenes.html" class="action-card">
+                <div class="action-icon">📋</div>
+                <span>Crear Orden de Trabajo</span>
+            </a>
+            <a href="pages/cotizaciones.html" class="action-card">
+                <div class="action-icon">💲</div>
+                <span>Crear Cotización</span>
+            </a>
+            <a href="pages/productos.html" class="action-card">
+                <div class="action-icon">🔍</div>
+                <span>Buscar Productos</span>
+            </a>
+            <a href="pages/clientes.html" class="action-card">
+                <div class="action-icon">👥</div>
+                <span>Buscar Clientes</span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 ACME Inventory System</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
